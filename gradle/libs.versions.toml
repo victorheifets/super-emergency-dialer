@@ -1,6 +1,6 @@
 [versions]
 #jetbrains
-geocoderVersion = "3.13"
+geocoderVersion = "3.16"
 kotlin = "1.9.0"
 kotlinxSerializationJson = "1.5.1"
 #Detekt
