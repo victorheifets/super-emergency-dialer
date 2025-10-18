@@ -1,19 +1,17 @@
 [versions]
 #jetbrains
 geocoderVersion = "3.13"
-kotlin = "2.1.0"
-kotlinxSerializationJson = "1.9.0"
+kotlin = "1.9.0"
+kotlinxSerializationJson = "1.5.1"
 #Detekt
 detekt = "1.23.8"
 detektCompose = "0.4.27"
 #Eventbus
 eventbus = "3.3.1"
 #Fossify
-commons = "5.0.2"
+commons = "5.0.0"
 #Gradle
 gradlePlugins-agp = "8.11.1"
-#Hilt
-hilt = "2.52"
 #Other
 indicatorFastScroll = "c7873f7168"
 autofitTextView = "0.2.1"
@@ -29,9 +27,6 @@ app-build-kotlinJVMTarget = "17"
 compose-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektCompose" }
 #Fossify
 fossify-commons = { module = "org.fossify:commons", version.ref = "commons" }
-#Hilt
-hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
-hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 #EventBus
 eventbus = { module = "org.greenrobot:eventbus", version.ref = "eventbus" }
 #Kotlin
@@ -46,5 +41,3 @@ android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
-hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
-ksp = { id = "com.google.devtools.ksp", version = "2.1.0-1.0.29" }

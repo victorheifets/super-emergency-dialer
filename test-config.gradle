@@ -1,0 +1,64 @@
+// Test configuration for Super Emergency Dialer
+android {
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            returnDefaultValues = true
+            all {
+                jvmArgs '-noverify'
+                testLogging {
+                    events "passed", "skipped", "failed", "standardOut", "standardError"
+                    outputs.upToDateWhen { false }
+                    showStandardStreams = true
+                }
+            }
+        }
+        
+        animationsDisabled = true
+        
+        execution 'ANDROIDX_TEST_ORCHESTRATOR'
+    }
+    
+    packagingOptions {
+        pickFirst '**/META-INF/AL2.0'
+        pickFirst '**/META-INF/LGPL2.1'
+        exclude 'META-INF/LICENSE.md'
+        exclude 'META-INF/LICENSE-notice.md'
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'androidx.test:monitor:1.6.1'
+    }
+}
+
+tasks.register('runUnitTests') {
+    group = 'verification'
+    description = 'Run all unit tests'
+    dependsOn 'testDebugUnitTest'
+}
+
+tasks.register('runIntegrationTests') {
+    group = 'verification'
+    description = 'Run all integration tests'
+    dependsOn 'connectedAndroidTest'
+}
+
+tasks.register('runAllTests') {
+    group = 'verification'
+    description = 'Run all tests (unit and integration)'
+    dependsOn 'runUnitTests', 'runIntegrationTests'
+}
+
+tasks.register('generateTestReport') {
+    group = 'verification'
+    description = 'Generate comprehensive test report'
+    dependsOn 'runAllTests'
+    
+    doLast {
+        println "Test execution completed. Reports available in:"
+        println "  Unit tests: build/reports/tests/testDebugUnitTest/"
+        println "  Integration tests: build/reports/androidTests/connected/"
+    }
+}

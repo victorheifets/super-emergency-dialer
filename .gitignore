@@ -1,13 +1,26 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# Android Studio
+.idea/
 *.iml
-*.aab
-.gradle
-/local.properties
-/.idea/
 .DS_Store
-/build
-/captures
-keystore.jks
+
+# Keystore
+*.jks
+*.keystore
 keystore.properties
-fastlane/fastlane.json
-fastlane/report.xml
-.kotlin/
+
+# Temporary files
+.temp_screenshots/
+*.log
+*.tmp
+
+# APK files (keep in build/ only)
+*.apk
+*.aab
+
+# Test results
+*.hprof

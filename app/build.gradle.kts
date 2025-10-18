@@ -6,10 +6,9 @@ import java.io.FileInputStream
 plugins {
     alias(libs.plugins.android)
     alias(libs.plugins.kotlinAndroid)
-    alias(libs.plugins.kotlinSerialization)
+    // Serialization plugin - temporarily disabled (export feature not needed for MVP)
+    // alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.detekt)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
 }
 
 val keystorePropertiesFile: File = rootProject.file("keystore.properties")
@@ -36,7 +35,7 @@ android {
         versionCode = project.property("VERSION_CODE").toString().toInt()
         setProperty("archivesBaseName", "super-emergency-dialer-$versionCode")
         
-        testInstrumentationRunner = "org.superemergency.dialer.HiltTestRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }
 
@@ -113,6 +112,10 @@ android {
         compilerOptions.jvmTarget.set(
             JvmTarget.fromTarget(project.libs.versions.app.build.kotlinJVMTarget.get())
         )
+        // Skip metadata check due to dependency incompatibility (fossify-commons compiled with Kotlin 2.2.0)
+        compilerOptions.freeCompilerArgs.addAll(
+            "-Xskip-metadata-version-check"
+        )
     }
 
     namespace = project.property("APP_ID").toString()
@@ -140,18 +143,18 @@ detekt {
 }
 
 dependencies {
+    // Kotlin BOM to align all Kotlin libraries
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.9.25"))
+    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.4.1")
+    
     implementation(libs.fossify.commons)
     implementation(libs.indicator.fast.scroll)
     implementation(libs.autofit.text.view)
-    implementation(libs.kotlinx.serialization.json)
     implementation(libs.eventbus)
     implementation(libs.libphonenumber)
     implementation(libs.geocoder)
-    
-    // Hilt Dependency Injection
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
-    
+
     // Testing Dependencies
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.mockito:mockito-core:5.8.0")
@@ -169,9 +172,7 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-contrib:3.5.1")
     androidTestImplementation("androidx.test:rules:1.5.0")
     androidTestImplementation("androidx.test:runner:1.5.2")
-    androidTestImplementation("com.google.dagger:hilt-android-testing:2.52")
     androidTestImplementation("org.mockito:mockito-android:5.8.0")
-    kspAndroidTest("com.google.dagger:hilt-compiler:2.52")
-    
+
     detektPlugins(libs.compose.detekt)
 }

@@ -48,6 +48,9 @@
     <string name="show_dialpad">Show dialpad</string>
     <string name="hide_dialpad">Hide dialpad</string>
     <string name="end_call">End call</string>
+    
+    <!-- Widget -->
+    <string name="widget_emergency_description">Quick access emergency dialer widget</string>
     <string name="hold_call">Hold call</string>
     <string name="resume_call">Resume call</string>
     <string name="call_on_hold">On Hold</string>
@@ -67,6 +70,33 @@
     <string name="call_is_being_connected">Your call is being connected…</string>
     <string name="call_notification_channel">Call status</string>
     <string name="call_notification_channel_high_priority">Call status (high priority)</string>
+    
+    <!-- Emergency -->
+    <string name="emergency">Emergency</string>
+    <string name="emergency_call">Emergency call</string>
+    <string name="emergency_calling">Emergency calling…</string>
+    <string name="emergency_active">Emergency Active</string>
+    <string name="emergency_timeout">Call timeout</string>
+    <string name="emergency_contacts">Emergency contacts</string>
+    <string name="emergency_timeout_seconds">Emergency timeout (seconds)</string>
+    <string name="emergency_conference_mode">Conference mode</string>
+    <string name="emergency_conference_immediate">Immediate</string>
+    <string name="emergency_conference_manual">Manual</string>
+    <string name="emergency_enable">Enable Emergency Features</string>
+    <string name="emergency_settings_section">Emergency Settings</string>
+    <string name="emergency_round_robin">Round-robin calling</string>
+    <string name="emergency_round_robin_summary">Try next contact if current doesn\'t answer</string>
+    <string name="emergency_location_sharing">Send location</string>
+    <string name="emergency_location_off">Off</string>
+    <string name="emergency_location_sms">SMS</string>
+    <string name="emergency_location_whatsapp">WhatsApp</string>
+    <string name="emergency_sms_commands">SMS Commands</string>
+    <string name="emergency_test_call">Test Emergency Call</string>
+    <string name="emergency_test_message">Test Emergency Message</string>
+    <string name="emergency_help">Help</string>
+    <string name="emergency_contacts_max_reached">Maximum 4 emergency contacts allowed</string>
+    <string name="emergency_no_contacts">No contacts configured</string>
+    <string name="emergency_contacts_count">%d contacts configured</string>
 
     <!-- Speed dial -->
     <string name="speed_dial">Speed dial</string>
@@ -85,6 +115,8 @@
     <string name="calling_accounts">Calling accounts</string>
 
     <!-- FAQ -->
+    <string name="dialer_access_required">This app requires permission to handle phone calls. Please grant the dialer permission to use all features.</string>
+
     <string name="faq_1_title">I hear incoming calls, but the screen doesn\'t turn on. What can I do?</string>
     <string name="faq_1_text">Such issues can have many device and system specific reasons, hard to say in general. You should look around in your device settings and make sure that the app is allowed to pop up when in background and allow displaying over other apps.</string>
     <string name="faq_2_title">Why emergency calls don\'t work properly?</string>
@@ -95,4 +127,7 @@
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res
     -->
+    <string name="pin_setup_successful">PIN setup successful</string>
+    <string name="pin_changed_successfully">PIN changed successfully</string>
+    <string name="pin_protection_removed">PIN protection removed</string>
 </resources>
